@@ -1,99 +1,105 @@
--- Skema Database Akhirnya Sah! (Supabase PostgreSQL)
-create table if not exists packages (
+-- Skema Multi-Vendor Akhirnya Sah! (Supabase PostgreSQL + RLS)
+create table if not exists workspaces (
   id text primary key,
-  name text not null,
-  category text not null default 'Paket Utama',
-  price numeric not null,
-  dp_percent integer not null default 50,
-  duration_hours integer not null default 8,
-  creator_count integer not null default 1,
-  turnaround_days integer not null default 3,
-  active boolean not null default true,
-  deliverables jsonb not null default '[]'::jsonb,
+  owner_id uuid references auth.users(id) on delete cascade,
+  slug text unique not null,
+  studio_name text not null,
+  logo_url text,
+  primary_color text not null default '#112250',
+  gradient_color text not null default '#1E3A8A',
+  whatsapp text,
+  email text,
+  bank_instruction text,
+  invoice_header_title text default 'INVOICE RESMI',
+  invoice_footer_note text,
+  client_greeting text,
   created_at timestamptz default now()
 );
 
 create table if not exists bookings (
   id text primary key,
-  code text unique not null,
+  workspace_id text references workspaces(id) on delete cascade,
+  code text not null,
   cpw text not null,
   cpp text not null,
   couple_name text not null,
   phone text not null,
+  client_email text,
   event_date date not null,
-  start_time text not null default '08:00',
-  end_time text not null default '16:00',
+  start_time text default '08:00',
+  end_time text default '16:00',
   venue text not null,
   maps_url text,
   vendors jsonb default '[]'::jsonb,
-  package_id text references packages(id),
   package_name text not null,
   total_contract numeric not null,
   payment_scheme text not null,
   dp_amount numeric not null,
-  status text not null default 'Terkonfirmasi',
-  payment_status text not null default 'Belum Bayar',
+  status text default 'Terkonfirmasi',
+  payment_status text default 'Belum Bayar',
   created_at timestamptz default now()
 );
 
 create table if not exists invoices (
   id text primary key,
-  number text unique not null,
+  workspace_id text references workspaces(id) on delete cascade,
+  number text not null,
   booking_id text references bookings(id) on delete set null,
   client_name text not null,
   type text not null,
-  due_date date not null,
   amount numeric not null,
-  discount numeric not null default 0,
-  status text not null default 'TERBIT',
-  payments jsonb not null default '[]'::jsonb,
+  custom_items jsonb default '[]'::jsonb,
+  discount numeric default 0,
+  status text default 'TERBIT',
+  payments jsonb default '[]'::jsonb,
   created_at timestamptz default now()
 );
 
-create table if not exists deliverables (
+create table if not exists team_availability (
   id text primary key,
-  booking_id text references bookings(id) on delete cascade,
-  title text not null,
-  drive_url text,
-  status text not null default 'Direncanakan',
-  assignee_id text,
+  workspace_id text references workspaces(id) on delete cascade,
+  member_name text not null,
+  month text not null,
+  available_dates jsonb default '[]'::jsonb,
+  unavailable_dates jsonb default '[]'::jsonb,
   created_at timestamptz default now()
 );
 
-create table if not exists expenses (
+create table if not exists team_applications (
   id text primary key,
-  booking_id text references bookings(id) on delete set null,
-  category text not null,
-  amount numeric not null,
-  note text not null,
-  date date not null,
-  created_at timestamptz default now()
-);
-
-create table if not exists ratings (
-  id text primary key,
-  booking_id text references bookings(id) on delete set null,
-  client_name text not null,
-  score integer not null check (score >= 1 and score <= 5),
-  comment text not null,
-  created_at timestamptz default now()
-);
-
-create table if not exists team_members (
-  id text primary key,
+  workspace_id text references workspaces(id) on delete cascade,
   name text not null,
-  role text not null,
+  type text not null,
   phone text,
+  device text,
+  address text,
+  maps_url text,
+  portfolio_url text,
   created_at timestamptz default now()
 );
 
-create table if not exists portfolio_items (
+create table if not exists notifications (
   id text primary key,
+  workspace_id text references workspaces(id) on delete cascade,
+  type text not null,
   title text not null,
-  media_url text not null,
-  media_type text not null,
-  caption text,
-  consent boolean default true,
-  published boolean default true,
+  description text,
+  read boolean default false,
   created_at timestamptz default now()
 );
+
+alter table workspaces enable row level security;
+alter table bookings enable row level security;
+alter table invoices enable row level security;
+alter table team_availability enable row level security;
+alter table team_applications enable row level security;
+alter table notifications enable row level security;
+
+create policy "Owner manages own workspace" on workspaces
+  for all using (auth.uid() = owner_id);
+
+create policy "Owner manages own bookings" on bookings
+  for all using (workspace_id in (select id from workspaces where owner_id = auth.uid()));
+
+create policy "Owner manages own invoices" on invoices
+  for all using (workspace_id in (select id from workspaces where owner_id = auth.uid()));

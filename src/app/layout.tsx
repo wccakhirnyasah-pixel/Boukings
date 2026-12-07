@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"]
+});
 
 export const metadata: Metadata = {
-  title: "Akhirnya Sah! — Wedding Content Creator Workspace",
-  description: "Kelola booking, jadwal, invoice, konten deliverable, hingga laporan bisnis wedding content creator."
+  title: "boukings — Workspace Pintar untuk Vendor Wedding",
+  description: "Kelola booking, jadwal, invoice, konten deliverable, hingga tim dalam satu tempat."
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <body className={inter.className}>{children}</body>
+      <body className={jakarta.className}>{children}</body>
     </html>
   );
 }
