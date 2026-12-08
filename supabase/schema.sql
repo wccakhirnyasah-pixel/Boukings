@@ -103,3 +103,16 @@ create policy "Owner manages own bookings" on bookings
 
 create policy "Owner manages own invoices" on invoices
   for all using (workspace_id in (select id from workspaces where owner_id = auth.uid()));
+
+-- Tabel sinkronisasi cepat seluruh workspace (PC & Handphone)
+create table if not exists boukings_sync (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  state_json jsonb not null,
+  updated_at timestamptz default now()
+);
+
+alter table boukings_sync enable row level security;
+
+create policy "User syncs own workspace state" on boukings_sync
+  for all using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
