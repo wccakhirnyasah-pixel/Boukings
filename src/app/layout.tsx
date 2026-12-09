@@ -8,7 +8,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "boukings — Workspace Pintar untuk Vendor Wedding",
+  title: "Boukings — Workspace untuk Vendor Wedding",
   description: "Kelola booking, jadwal, invoice, konten deliverable, hingga tim dalam satu tempat."
 };
 
