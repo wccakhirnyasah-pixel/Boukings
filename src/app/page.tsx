@@ -1,11 +1,38 @@
+import Link from "next/link";
+
+const features = [
+  ["01", "Booking lebih rapi", "Bagikan link booking khusus agar calon klien bisa mengisi data tanpa chat yang berulang-ulang."],
+  ["02", "Jadwal tanpa bentrok", "Lihat kalender, agenda terdekat, dan seluruh pekerjaan dalam satu ruang kerja."],
+  ["03", "Invoice dan cashflow", "Pantau invoice, uang masuk, pengeluaran, dan paket yang paling diminati."],
+  ["04", "Deliverable terukur", "Kelola status konten dan pekerjaan tim dari booking sampai selesai dikirim."],
+];
+
+const problems = [
+  ["01", "Data klien tercecer", "Dari DM, WhatsApp, dan spreadsheet yang berbeda-beda."],
+  ["02", "Jadwal mudah terlewat", "Agenda shooting dan deadline deliverable tidak terlihat dalam satu layar."],
+  ["03", "Keuangan sulit dipantau", "Invoice, DP, pelunasan, dan pengeluaran sering harus dihitung manual."],
+];
+
+function Arrow() { return <span aria-hidden="true">↗</span>; }
+
 export default function HomePage() {
   return (
-    <main className="w-screen h-screen overflow-hidden bg-[#F7F9FC]">
-      <iframe
-        src="/workspace.html"
-        title="Akhirnya Sah! Workspace"
-        className="w-full h-full border-0"
-      />
+    <main className="min-h-screen overflow-hidden bg-[#f7f7f5] text-[#171717]">
+      <section className="mx-auto max-w-[1440px] px-5 pb-20 pt-5 sm:px-8 lg:px-12">
+        <nav className="flex items-center justify-between rounded-full border border-black/10 bg-white/70 px-4 py-3 backdrop-blur sm:px-6">
+          <Link href="/" className="flex items-center gap-3 font-semibold tracking-[-0.04em]"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#181818] text-sm text-white">B</span><span className="text-lg">Boukings</span></Link>
+          <div className="hidden items-center gap-8 text-sm text-black/55 md:flex"><a href="#masalah">Kenapa Boukings</a><a href="#fitur">Fitur</a><a href="#cara-kerja">Cara kerja</a></div>
+          <Link href="/workspace.html" className="rounded-full bg-[#181818] px-5 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-black">Masuk workspace <Arrow /></Link>
+        </nav>
+        <div className="grid items-end gap-12 pb-16 pt-20 lg:grid-cols-[1.12fr_.88fr] lg:pt-28">
+          <div><p className="mb-6 text-xs font-medium uppercase tracking-[0.28em] text-black/45">Workspace untuk vendor wedding</p><h1 className="max-w-4xl text-5xl font-medium leading-[.98] tracking-[-0.075em] sm:text-7xl lg:text-[7.1rem]">Lebih tenang mengurus <span className="text-black/35">setiap cerita.</span></h1><p className="mt-8 max-w-xl text-lg leading-8 text-black/60 sm:text-xl">Boukings membantu vendor fotografi, videografi, wedding content creator, dan tim kreatif menjaga booking, jadwal, invoice, deliverable, serta klien tetap terarah.</p><div className="mt-9 flex flex-wrap gap-3"><Link href="/workspace.html" className="rounded-full bg-[#181818] px-6 py-4 text-sm font-medium text-white transition hover:-translate-y-1">Mulai kelola vendor <Arrow /></Link><a href="#fitur" className="rounded-full border border-black/15 bg-white px-6 py-4 text-sm font-medium transition hover:-translate-y-1">Lihat fitur</a></div></div>
+          <div className="relative min-h-[390px] overflow-hidden rounded-[2rem] bg-[#deded9] p-5 sm:min-h-[470px] sm:p-8"><div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border-[40px] border-white/60" /><div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#b7c7ff]/65 blur-sm" /><div className="relative flex h-full flex-col justify-between"><div className="flex items-center justify-between text-xs uppercase tracking-[.2em] text-black/45"><span>Boukings / 01</span><span>Studio workspace</span></div><div className="rounded-3xl border border-black/10 bg-white/85 p-5 shadow-2xl shadow-black/10 backdrop-blur sm:p-7"><div className="flex items-start justify-between"><div><p className="text-xs text-black/45">Ringkasan hari ini</p><p className="mt-2 text-3xl font-medium tracking-[-.06em]">Tetap terkendali.</p></div><span className="grid h-10 w-10 place-items-center rounded-full bg-[#181818] text-white">↗</span></div><div className="mt-7 grid grid-cols-3 gap-2 text-center text-xs"><div className="rounded-2xl bg-[#f2f2ef] p-3"><b className="block text-2xl font-medium">12</b><span className="text-black/45">Klien aktif</span></div><div className="rounded-2xl bg-[#dfe7ff] p-3"><b className="block text-2xl font-medium">08</b><span className="text-black/45">Booking</span></div><div className="rounded-2xl bg-[#e4f0bb] p-3"><b className="block text-2xl font-medium">4.9</b><span className="text-black/45">Rating</span></div></div><div className="mt-5 flex items-end gap-1 rounded-2xl bg-[#181818] p-4 pt-9"><span className="h-8 flex-1 rounded-t bg-white/25" /><span className="h-12 flex-1 rounded-t bg-white/35" /><span className="h-10 flex-1 rounded-t bg-white/45" /><span className="h-20 flex-1 rounded-t bg-white/75" /><span className="h-16 flex-1 rounded-t bg-white/55" /><span className="h-28 flex-1 rounded-t bg-white" /></div></div></div></div>
+        </div>
+      </section>
+      <section id="masalah" className="border-y border-black/10 bg-white px-5 py-20 sm:px-8 lg:px-12"><div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[.8fr_1.2fr]"><div><p className="text-xs uppercase tracking-[.28em] text-black/45">Masalah yang sering terjadi</p><h2 className="mt-5 max-w-md text-4xl font-medium leading-[1.02] tracking-[-.06em] sm:text-6xl">Karya sudah rapi. Operasionalnya belum tentu.</h2></div><div className="grid gap-3 sm:grid-cols-3">{problems.map(([number, title, body]) => <article key={number} className="rounded-3xl bg-[#f4f4f1] p-6"><span className="text-sm text-black/35">{number}</span><h3 className="mt-14 text-xl font-medium tracking-[-.04em]">{title}</h3><p className="mt-3 text-sm leading-6 text-black/55">{body}</p></article>)}</div></div></section>
+      <section id="fitur" className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"><div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end"><div><p className="text-xs uppercase tracking-[.28em] text-black/45">Satu ruang kerja</p><h2 className="mt-5 max-w-2xl text-4xl font-medium leading-[1.02] tracking-[-.06em] sm:text-6xl">Semua yang dibutuhkan untuk berjalan lebih profesional.</h2></div><p className="max-w-xs text-sm leading-6 text-black/55">Dibuat untuk ritme kerja vendor wedding yang bergerak cepat, detail, dan kolaboratif.</p></div><div className="mt-14 grid gap-3 md:grid-cols-2">{features.map(([number, title, body], index) => <article key={number} className={`group min-h-[280px] rounded-[2rem] p-7 transition duration-500 hover:-translate-y-1 sm:p-9 ${index % 2 === 0 ? "bg-[#181818] text-white" : "bg-[#e5e5df]"}`}><div className="flex justify-between text-xs opacity-50"><span>{number}</span><span className="transition group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></div><h3 className="mt-24 text-3xl font-medium tracking-[-.06em]">{title}</h3><p className="mt-3 max-w-md text-sm leading-6 opacity-60">{body}</p></article>)}</div></section>
+      <section id="cara-kerja" className="bg-[#181818] px-5 py-20 text-white sm:px-8 lg:px-12 lg:py-28"><div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[1fr_1fr] lg:items-end"><div><p className="text-xs uppercase tracking-[.28em] text-white/45">Siap dipakai</p><h2 className="mt-5 max-w-2xl text-5xl font-medium leading-[.98] tracking-[-.07em] sm:text-7xl">Waktu Anda kembali ke hal yang paling penting.</h2></div><div><p className="max-w-md text-lg leading-8 text-white/60">Mulai dari satu dashboard, lanjutkan dengan workflow yang jelas. Boukings dirancang untuk tumbuh bersama studio Anda.</p><Link href="/workspace.html" className="mt-8 inline-flex rounded-full bg-white px-6 py-4 text-sm font-medium text-[#181818] transition hover:-translate-y-1">Masuk ke Boukings <span className="ml-2">↗</span></Link></div></div></section>
+      <footer className="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-8 text-sm text-black/45 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12"><span>© 2026 Boukings</span><span>Workspace untuk vendor wedding Indonesia</span></footer>
     </main>
   );
 }
