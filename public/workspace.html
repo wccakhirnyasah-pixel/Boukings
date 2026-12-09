@@ -352,18 +352,18 @@
     async function initCloudSync() {
       if (cloudClient) return;
       let cfg = getCloudConfig();
-      if ((!cfg.url || !cfg.anonKey)) {
-        try {
-          const res = await fetch('/api/cloud-config');
-          if (res.ok) {
-            const data = await res.json();
-            if (data.url && data.anonKey) {
-              cfg = { url: data.url, anonKey: data.anonKey };
-              localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
-            }
+      // Runtime Vercel config is authoritative so a stale device setting
+      // cannot silently send OAuth to another Supabase project.
+      try {
+        const res = await fetch('/api/cloud-config', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.url && data.anonKey) {
+            cfg = { url: data.url, anonKey: data.anonKey };
+            localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
           }
-        } catch (e) {}
-      }
+        }
+      } catch (e) {}
       if (!(cfg.url && cfg.anonKey && window.supabase)) { render(); return; }
 
       cloudClient = window.supabase.createClient(cfg.url, cfg.anonKey, {
