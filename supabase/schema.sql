@@ -104,6 +104,18 @@ create policy "Owner manages own bookings" on bookings
 create policy "Owner manages own invoices" on invoices
   for all using (workspace_id in (select id from workspaces where owner_id = auth.uid()));
 
+create policy "Owner manages own team availability" on team_availability
+  for all using (workspace_id in (select id from workspaces where owner_id = auth.uid()))
+  with check (workspace_id in (select id from workspaces where owner_id = auth.uid()));
+
+create policy "Owner manages own team applications" on team_applications
+  for all using (workspace_id in (select id from workspaces where owner_id = auth.uid()))
+  with check (workspace_id in (select id from workspaces where owner_id = auth.uid()));
+
+create policy "Owner manages own notifications" on notifications
+  for all using (workspace_id in (select id from workspaces where owner_id = auth.uid()))
+  with check (workspace_id in (select id from workspaces where owner_id = auth.uid()));
+
 -- Tabel sinkronisasi cepat seluruh workspace (PC & Handphone)
 create table if not exists boukings_sync (
   user_id uuid primary key references auth.users(id) on delete cascade,
