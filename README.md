@@ -1,4 +1,4 @@
-# Akhirnya Sah! — Wedding Content Creator Workspace
+# Boukings — Workspace Vendor Wedding
 
 Aplikasi manajemen bisnis Wedding Content Creator dengan tema warna dominan **#112250** dan teks putih, siap di-deploy ke **Vercel**.
 
@@ -33,3 +33,8 @@ Catatan penting:
 3. Booking dari klien masuk ke dashboard berstatus "Menunggu Konfirmasi" (harga dihitung ulang dari paket Anda). Klien konfirmasi dan bayar DP lewat WhatsApp admin (tidak ada upload bukti transfer).
 4. Portal klien: buka detail booking, "Buka / Bagikan Portal Privat Klien", "Buat Link Portal Klien", lalu kirim via WhatsApp.
 5. Kiriman baru hanya diproses saat dashboard terbuka & login; yang belum diproses menunggu di Supabase.
+
+
+## Konfigurasi Supabase Boukings
+
+Production menggunakan project Supabase `pqbtuvpzocgtedwhvzxs`. Aktifkan Google Provider dengan callback `https://pqbtuvpzocgtedwhvzxs.supabase.co/auth/v1/callback` dan URL aplikasi `https://boukings.vercel.app`.
