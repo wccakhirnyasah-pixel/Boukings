@@ -6,13 +6,16 @@ export async function POST(req: NextRequest) {
     if (!clientEmail) {
       return NextResponse.json({ ok: true, skipped: true });
     }
-    // Ready for Resend / Nodemailer / Gmail SMTP when RESEND_API_KEY is configured in Vercel
+    // Endpoint ini belum terhubung ke provider email. Jangan mengembalikan
+    // sukses palsu karena UI dapat menganggap email sudah terkirim.
     return NextResponse.json({
-      ok: true,
+      ok: false,
+      configured: false,
+      error: "Email provider belum dikonfigurasi",
       to: clientEmail,
       subject: `Konfirmasi Booking ${code} — ${studioName}`,
       preview: { coupleName, greeting, eventDate, venue, packageName, totalContract }
-    });
+    }, { status: 501 });
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
