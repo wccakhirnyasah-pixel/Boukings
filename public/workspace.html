@@ -102,6 +102,108 @@
       body { background: #FFFFFF !important; }
       .print-only-area { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
     }
+
+    /* Boukings Contemporary SaaS foundation */
+    :root {
+      --brand-primary: #112250;
+      --brand-gradient: #1E3A8A;
+      --brand-soft: #EEF2F8;
+      --app-background: #F6F5F1;
+      --surface: #FFFFFF;
+      --ink: #252B36;
+      --muted: #667085;
+      --line: #E7E9EE;
+      --nav-height: 68px;
+    }
+    body {
+      background-color: var(--app-background);
+      color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sidebar-item-active {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -12px rgba(17, 34, 80, .55);
+    }
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(17, 34, 80, .035) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(30, 58, 138, .025) 0%, transparent 40%);
+    }
+    .hero-brand {
+      background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-gradient) 100%);
+    }
+    .btn-brand {
+      background: var(--brand-primary);
+      border: 1px solid var(--brand-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px -7px rgba(17, 34, 80, .65);
+    }
+    .btn-brand:hover { background: #1B3268; filter: none; }
+    .text-brand { color: var(--brand-primary); }
+    .bg-brand-soft { background-color: color-mix(in srgb, var(--brand-primary) 7%, #FFFFFF); }
+    .border-brand { border-color: var(--brand-primary); }
+    .mobile-bottom-nav { display: none; }
+    .workspace-main { min-width: 0; }
+    button, input, select, textarea { touch-action: manipulation; }
+    input, select, textarea { scroll-margin-bottom: 7rem; }
+    :focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--brand-primary) 72%, #FFFFFF);
+      outline-offset: 2px;
+    }
+    @media (max-width: 1023px) {
+      body { padding-bottom: env(safe-area-inset-bottom); }
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: fixed;
+        z-index: 40;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        min-height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+        padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, .96);
+        border-top: 1px solid rgba(226, 229, 235, .95);
+        box-shadow: 0 -8px 24px rgba(25, 35, 55, .06);
+        backdrop-filter: blur(18px);
+      }
+      .mobile-nav-item {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 4px;
+        border-radius: 12px;
+        color: #8992A3;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+        padding: 7px 2px;
+      }
+      .mobile-nav-item svg { width: 19px; height: 19px; }
+      .mobile-nav-item.is-active {
+        color: var(--brand-primary);
+        background: color-mix(in srgb, var(--brand-primary) 7%, #FFFFFF);
+      }
+      .workspace-main { padding-bottom: calc(var(--nav-height) + 30px + env(safe-area-inset-bottom)) !important; }
+      .card-hover:hover { transform: none; }
+    }
+    @media (max-width: 639px) {
+      .workspace-main { padding-left: 14px !important; padding-right: 14px !important; }
+      .mobile-bottom-nav { padding-left: 5px; padding-right: 5px; }
+      .mobile-nav-item { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body class="ambient-bg min-h-screen antialiased">
@@ -165,8 +267,8 @@
           studioName: overrides.studioName || 'Boukings',
           tagline: 'Workspace vendor wedding',
           logoUrl: '',
-          primaryColor: '#171717',
-          gradientColor: '#52525B',
+          primaryColor: '#112250',
+          gradientColor: '#1E3A8A',
           timezone: 'WIB - Asia/Jakarta',
           invoicePrefix: 'INV',
           bookingPrefix: 'BOU',
@@ -194,7 +296,7 @@
         // Normalisasi struktur inti sebelum halaman pertama dibuat.
         if (!w || typeof w !== 'object') return;
         w.owner = { name: '', fullName: '', email: '', password: '', role: 'Pemilik Studio', phone: '', ...(w.owner || {}) };
-        w.settings = { studioName: 'Boukings', tagline: 'Workspace vendor wedding', logoUrl: DEFAULT_LOGO, primaryColor: '#171717', gradientColor: '#52525B', timezone: 'WIB - Asia/Jakarta', invoicePrefix: 'INV', bookingPrefix: 'BOU', whatsapp: '', ...(w.settings || {}) };
+        w.settings = { studioName: 'Boukings', tagline: 'Workspace vendor wedding', logoUrl: DEFAULT_LOGO, primaryColor: '#112250', gradientColor: '#1E3A8A', timezone: 'WIB - Asia/Jakarta', invoicePrefix: 'INV', bookingPrefix: 'BOU', whatsapp: '', ...(w.settings || {}) };
         ['packages','bookings','deliverables','invoices','expenses','ratings','portfolio','inquiries','team','teamAvailability','teamApplications','notifications'].forEach(k => {
           if (!Array.isArray(w[k])) w[k] = [];
         });
@@ -2431,7 +2533,6 @@
       const kasMasuk = ws().invoices.filter(i => i.status !== 'BATAL').reduce((s, i) => s + (i.payments || []).filter(p => !period || p.date.startsWith(period)).reduce((ps, p) => p.type === 'Refund / Koreksi' ? ps - Number(p.amount) : ps + Number(p.amount), 0), 0);
       const uangKeluar = ws().expenses.filter(ex => !period || ex.date.startsWith(period)).reduce((s, ex) => s + Number(ex.amount || 0), 0);
 
-      // Reminders Panel Data
       const unpaidInvoices = ws().invoices.filter(i => i.status !== 'LUNAS' && i.status !== 'BATAL');
       const h01Events = ws().bookings.filter(b => {
         if (b.status === 'Batal') return false;
@@ -2455,129 +2556,179 @@
       const upcoming = ws().bookings.filter(b => b.status !== 'Batal').sort((a, b) => a.eventDate.localeCompare(b.eventDate)).slice(0, 3);
 
       return `
-        <div class="space-y-6 page-enter">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h1 class="text-2xl sm:text-3xl font-bold text-brand">Halo, ${esc(ws().owner.name)}</h1>
-            <div class="flex items-center gap-3 flex-wrap">
-              <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-full px-3.5 py-2 text-xs font-medium text-slate-600 shadow-sm">
-                <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand"></i>
-                <select onchange="appState.dashboardPeriod=this.value; render();" class="bg-transparent font-semibold text-brand focus:outline-none">
+        <div class="space-y-5 sm:space-y-6 page-enter">
+          <section class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-xs font-semibold tracking-wide text-slate-500">WORKSPACE OVERVIEW</div>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Halo, ${esc(ws().owner.name)}</h1>
+              <p class="text-sm text-slate-500">Berikut ringkasan aktivitas workspace Anda hari ini.</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-600">
+                <i data-lucide="calendar-range" class="w-4 h-4 text-brand" aria-hidden="true"></i>
+                <span class="sr-only">Periode dashboard</span>
+                <select aria-label="Periode dashboard" onchange="appState.dashboardPeriod=this.value; render();" class="bg-transparent font-semibold text-slate-700 focus:outline-none">
                   <option value="2026-12" ${period==='2026-12'?'selected':''}>Desember 2026</option>
                   <option value="2027-01" ${period==='2027-01'?'selected':''}>Januari 2027</option>
                   <option value="" ${period===''?'selected':''}>Semua Periode</option>
                 </select>
-              </div>
-              <button onclick="navigate('booking')" class="btn-brand px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-md flex items-center gap-2">
-                <i data-lucide="plus" class="w-4 h-4"></i> Booking Baru
+              </label>
+              <button onclick="navigate('booking')" class="btn-brand px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 min-h-10">
+                <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i> Booking Baru
               </button>
             </div>
-          </div>
+          </section>
 
-          <div class="hero-brand text-white rounded-3xl p-6 sm:p-8 shadow-xl">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> CAPTURE YOUR SPECIAL MOMENT
+          <section class="relative overflow-hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+            <div class="absolute right-0 top-0 h-full w-1.5 hero-brand" aria-hidden="true"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pr-2">
+              <div class="space-y-2 max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-brand uppercase">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i> Capture your special moment
+                </span>
+                <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Kelola setiap momen dari satu workspace.</h2>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Pantau booking, jadwal liputan, penagihan, dan serah terima konten klien dengan lebih terorganisir.</p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="navigate('paket')" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50">Atur Paket</button>
+                <button onclick="navigate('jadwal')" class="px-3.5 py-2.5 rounded-xl bg-brand-soft text-brand text-xs font-semibold hover:opacity-80">Lihat Jadwal</button>
+              </div>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold mt-3">Siap kelola hari spesial klien Anda</h2>
-            <p class="text-sm text-white/85 mt-1 max-w-2xl">Pantau jadwal liputan, penagihan invoice, hingga serah terima konten pengantin dari satu dashboard.</p>
-            <div class="pt-4 flex flex-wrap gap-3">
-              <button onclick="navigate('paket')" class="px-4 py-2.5 rounded-xl bg-white text-brand text-xs sm:text-sm font-bold shadow">Atur Paket Layanan</button>
-              <button onclick="navigate('jadwal')" class="px-4 py-2.5 rounded-xl bg-white/15 text-white border border-white/25 text-xs sm:text-sm font-semibold">Lihat Jadwal &rarr;</button>
-            </div>
-          </div>
+          </section>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-hover"><div class="text-xs text-slate-500">Booking Baru</div><div class="text-2xl font-extrabold text-brand mt-1">${bks.length}</div></div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-hover"><div class="text-xs text-slate-500">Kas Masuk Bersih</div><div class="text-2xl font-extrabold text-brand mt-1">${formatIDR(kasMasuk)}</div></div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-hover"><div class="text-xs text-slate-500">Uang Keluar</div><div class="text-2xl font-extrabold text-brand mt-1">${formatIDR(uangKeluar)}</div></div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-hover"><div class="text-xs text-slate-500">Total Klien Aktif</div><div class="text-2xl font-extrabold text-brand mt-1">${activeClients}</div></div>
-          </div>
-
-          <!-- Panel Tindakan & Pengingat Hari Ini -->
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <h3 class="font-bold text-slate-900 flex items-center gap-2"><i data-lucide="bell-ring" class="w-4 h-4 text-brand"></i> Tindakan & Pengingat Hari Ini</h3>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-soft text-brand">${formatShortDateID(todayIso)}</span>
+          <section class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4" aria-label="Ringkasan workspace">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm card-hover min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500">Booking Baru</span>
+                <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0"><i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i></span>
+              </div>
+              <div class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mt-3">${bks.length}</div>
+              <div class="text-[10px] text-slate-400 mt-1">Pada periode terpilih</div>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              <!-- H-7 Tagihan Belum Lunas -->
-              <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2.5">
-                <div class="text-xs font-bold text-amber-800 flex items-center justify-between">
-                  <span>Tagihan / Pelunasan Aktif</span>
-                  <span class="px-2 py-0.5 rounded-full bg-amber-200/70 text-[10px]">${unpaidInvoices.length}</span>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm card-hover min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500">Kas Masuk Bersih</span>
+                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="trending-up" class="w-4 h-4" aria-hidden="true"></i></span>
+              </div>
+              <div class="text-base sm:text-xl font-bold tracking-tight text-slate-900 mt-3 break-words">${formatIDR(kasMasuk)}</div>
+              <div class="text-[10px] text-slate-400 mt-1">Pembayaran tercatat</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm card-hover min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500">Uang Keluar</span>
+                <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0"><i data-lucide="trending-down" class="w-4 h-4" aria-hidden="true"></i></span>
+              </div>
+              <div class="text-base sm:text-xl font-bold tracking-tight text-slate-900 mt-3 break-words">${formatIDR(uangKeluar)}</div>
+              <div class="text-[10px] text-slate-400 mt-1">Pengeluaran tercatat</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm card-hover min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500">Klien Aktif</span>
+                <span class="w-8 h-8 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center shrink-0"><i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i></span>
+              </div>
+              <div class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mt-3">${activeClients}</div>
+              <div class="text-[10px] text-slate-400 mt-1">Seluruh booking aktif</div>
+            </div>
+          </section>
+
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-4 sm:px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0"><i data-lucide="bell-ring" class="w-4 h-4" aria-hidden="true"></i></span>
+                <div class="min-w-0">
+                  <h3 class="text-sm font-bold text-slate-900">Tindakan & Pengingat</h3>
+                  <p class="text-[11px] text-slate-500">Hal yang perlu diperhatikan hari ini</p>
+                </div>
+              </div>
+              <span class="text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0">${formatShortDateID(todayIso)}</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 p-3 sm:p-4">
+              <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100 space-y-3 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-amber-900">Tagihan Belum Lunas</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-[10px] font-bold">${unpaidInvoices.length}</span>
                 </div>
                 ${unpaidInvoices.slice(0, 3).map(inv => `
-                  <div class="bg-white p-2.5 rounded-lg border border-amber-100 flex items-center justify-between gap-2 text-xs">
+                  <div class="bg-white p-3 rounded-lg border border-amber-100 flex items-center justify-between gap-2 text-xs">
                     <div class="min-w-0">
-                      <div class="font-bold text-slate-900 truncate">${esc(inv.clientName)}</div>
-                      <div class="text-[11px] text-slate-500">${esc(inv.number)} • Sisa ${formatIDR(Math.max(0, getInvoiceNetTotal(inv) - getInvoicePaid(inv)))}</div>
+                      <div class="font-semibold text-slate-900 truncate">${esc(inv.clientName)}</div>
+                      <div class="text-[10px] text-slate-500 mt-0.5">${esc(inv.number)} · Sisa ${formatIDR(Math.max(0, getInvoiceNetTotal(inv) - getInvoicePaid(inv)))}</div>
                     </div>
-                    <button onclick="navigate('invoice-detail',{invoiceId:'${inv.id}'})" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[11px] font-semibold shrink-0">Buka</button>
+                    <button onclick="navigate('invoice-detail',{invoiceId:'${inv.id}'})" class="px-2.5 py-2 rounded-lg bg-amber-600 text-white text-[10px] font-semibold shrink-0">Buka</button>
                   </div>
-                `).join('') || '<div class="text-[11px] text-amber-700/80">Semua invoice sudah lunas.</div>'}
+                `).join('') || '<div class="text-[11px] text-amber-800/80">Semua invoice sudah lunas.</div>'}
               </div>
 
-              <!-- H-0 & H-1 Acara + WA Reminder -->
-              <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200/80 space-y-2.5">
-                <div class="text-xs font-bold text-brand flex items-center justify-between">
-                  <span>Acara Dekat (H-0 s.d. H-7)</span>
-                  <span class="px-2 py-0.5 rounded-full bg-blue-200/70 text-[10px]">${h01Events.length}</span>
+              <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 space-y-3 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-blue-900">Acara 7 Hari ke Depan</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-blue-100 text-blue-800 text-[10px] font-bold">${h01Events.length}</span>
                 </div>
                 ${h01Events.slice(0, 3).map(bk => {
                   const diff = getDayDiff(todayIso, bk.eventDate);
                   const badge = diff === 0 ? 'Hari Ini' : diff === 1 ? 'Besok' : `H-${diff}`;
                   const waMsg = `Halo ${bk.coupleName}, mengingatkan jadwal acara pernikahan bersama ${ws().settings.studioName} pada ${formatDateID(bk.eventDate)} (Standby ${getBookingStandbyTime(bk)} WIB) di ${bk.venue}. Sampai jumpa!`;
                   return `
-                    <div class="bg-white p-2.5 rounded-lg border border-blue-100 flex items-center justify-between gap-2 text-xs">
+                    <div class="bg-white p-3 rounded-lg border border-blue-100 flex items-center justify-between gap-2 text-xs">
                       <div class="min-w-0">
-                        <div class="font-bold text-slate-900 truncate">${esc(bk.coupleName)} <span class="text-[10px] text-brand font-semibold">(${badge})</span></div>
-                        <div class="text-[11px] text-slate-500 truncate">Standby ${esc(getBookingStandbyTime(bk))} • ${esc(bk.venue)}</div>
+                        <div class="font-semibold text-slate-900 truncate">${esc(bk.coupleName)} <span class="text-[10px] text-blue-700">· ${badge}</span></div>
+                        <div class="text-[10px] text-slate-500 mt-0.5 truncate">Standby ${esc(getBookingStandbyTime(bk))} · ${esc(bk.venue)}</div>
                       </div>
-                      <a href="https://wa.me/62${esc(bk.phone.replace(/^0/,''))}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold shrink-0">WA Reminder</a>
+                      <a href="https://wa.me/62${esc(bk.phone.replace(/^0/,''))}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-lg bg-emerald-600 text-white text-[10px] font-semibold shrink-0">WhatsApp</a>
                     </div>
                   `;
-                }).join('') || '<div class="text-[11px] text-slate-500">Tidak ada acara dalam 7 hari ke depan.</div>'}
+                }).join('') || '<div class="text-[11px] text-blue-800/80">Tidak ada acara dalam 7 hari ke depan.</div>'}
               </div>
 
-              <!-- H-2 & Lewat Deadline Konten -->
-              <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200/80 space-y-2.5">
-                <div class="text-xs font-bold text-rose-800 flex items-center justify-between">
-                  <span>Deadline Konten Klien</span>
-                  <span class="px-2 py-0.5 rounded-full bg-rose-200/70 text-[10px]">${pendingContent.length}</span>
+              <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-100 space-y-3 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-rose-900">Deadline Konten</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-[10px] font-bold">${pendingContent.length}</span>
                 </div>
                 ${pendingContent.slice(0, 3).map(d => {
                   const bk = ws().bookings.find(b => b.id === d.bookingId);
                   return `
-                    <div class="bg-white p-2.5 rounded-lg border border-rose-100 flex items-center justify-between gap-2 text-xs">
+                    <div class="bg-white p-3 rounded-lg border border-rose-100 flex items-center justify-between gap-2 text-xs">
                       <div class="min-w-0">
-                        <div class="font-bold text-slate-900 truncate">${esc(d.title)}</div>
-                        <div class="text-[11px] text-slate-500 truncate">${bk ? esc(bk.coupleName) : '-'} • ${esc(d.status)}</div>
+                        <div class="font-semibold text-slate-900 truncate">${esc(d.title)}</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5 truncate">${bk ? esc(bk.coupleName) : '-'} · ${esc(d.status)}</div>
                       </div>
-                      <button onclick="navigate('konten')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-semibold shrink-0">Update</button>
+                      <button onclick="navigate('konten')" class="px-2.5 py-2 rounded-lg bg-rose-600 text-white text-[10px] font-semibold shrink-0">Update</button>
                     </div>
                   `;
-                }).join('') || '<div class="text-[11px] text-rose-700/80">Belum ada deliverable mendekati tenggat.</div>'}
+                }).join('') || '<div class="text-[11px] text-rose-800/80">Belum ada deliverable mendekati tenggat.</div>'}
               </div>
             </div>
-          </div>
+          </section>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-              <div class="flex justify-between items-center"><h3 class="font-bold text-slate-900">Paket Paling Banyak Diminati</h3><button onclick="navigate('paket')" class="text-xs font-semibold text-brand hover:underline">Kelola Paket &rarr;</button></div>
-              ${pkgEntries.map(([name, cnt], i) => {
+          <section class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+              <div class="flex justify-between items-center gap-3">
+                <div><h3 class="text-sm font-bold text-slate-900">Paket Paling Diminati</h3><p class="text-[11px] text-slate-500 mt-0.5">Distribusi booking berdasarkan paket</p></div>
+                <button onclick="navigate('paket')" class="text-[11px] font-semibold text-brand hover:underline shrink-0">Kelola Paket</button>
+              </div>
+              ${pkgEntries.slice(0, 5).map(([name, cnt], i) => {
                 const pct = Math.round((cnt / totalBk) * 100);
-                return `<div><div class="flex justify-between text-xs font-semibold mb-1"><span>${i+1}. ${esc(name)}</span><span class="text-brand">${cnt} (${pct}%)</span></div><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full hero-brand" style="width:${pct}%"></div></div></div>`;
-              }).join('') || '<p class="text-xs text-slate-400">Belum ada booking.</p>'}
+                return `<div><div class="flex justify-between gap-3 text-xs font-semibold mb-1.5"><span class="truncate text-slate-700">${i+1}. ${esc(name)}</span><span class="text-brand shrink-0">${cnt} · ${pct}%</span></div><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full hero-brand rounded-full" style="width:${pct}%"></div></div></div>`;
+              }).join('') || '<p class="text-xs text-slate-400 py-2">Belum ada booking.</p>'}
             </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-              <div class="flex justify-between items-center"><h3 class="font-bold text-slate-900">Agenda Mendatang</h3><button onclick="navigate('jadwal')" class="text-xs font-semibold text-brand hover:underline">Buka Kalender &rarr;</button></div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+              <div class="flex justify-between items-center gap-3">
+                <div><h3 class="text-sm font-bold text-slate-900">Agenda Mendatang</h3><p class="text-[11px] text-slate-500 mt-0.5">Tiga acara terdekat</p></div>
+                <button onclick="navigate('jadwal')" class="text-[11px] font-semibold text-brand hover:underline shrink-0">Buka Kalender</button>
+              </div>
               ${upcoming.map(b => `
-                <div onclick="navigate('booking-detail',{bookingId:'${b.id}'})" class="p-3 rounded-xl border border-slate-200 hover:border-brand cursor-pointer flex justify-between items-center card-hover">
-                  <div><div class="text-[11px] font-semibold text-brand">${formatDateID(b.eventDate)} • Standby ${esc(getBookingStandbyTime(b))}</div><div class="text-sm font-bold">${esc(b.coupleName)}</div><div class="text-xs text-slate-500">${esc(b.venue)}</div></div>
-                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-                </div>
-              `).join('') || '<p class="text-xs text-slate-400">Belum ada agenda.</p>'}
+                <button type="button" onclick="navigate('booking-detail',{bookingId:'${b.id}'})" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-brand hover:bg-slate-50 flex justify-between items-center gap-3 card-hover">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-semibold text-brand">${formatDateID(b.eventDate)} · Standby ${esc(getBookingStandbyTime(b))}</div>
+                    <div class="text-sm font-bold text-slate-900 mt-0.5 truncate">${esc(b.coupleName)}</div>
+                    <div class="text-xs text-slate-500 truncate mt-0.5">${esc(b.venue)}</div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i>
+                </button>
+              `).join('') || '<p class="text-xs text-slate-400 py-2">Belum ada agenda.</p>'}
             </div>
-          </div>
+          </section>
         </div>
       `;
     }
@@ -2592,60 +2743,98 @@
       const clientLink = buildPublicUrl('form-klien');
 
       return `
-        <div class="space-y-6 page-enter">
-          <h1 class="text-2xl font-bold text-brand">Booking & Klien Aktif (${active.length})</h1>
+        <div class="space-y-5 sm:space-y-6 page-enter">
+          <section class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold tracking-wide text-slate-500">CLIENT MANAGEMENT</div>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">Booking & Klien</h1>
+              <p class="text-sm text-slate-500 mt-1">Kelola data pasangan, jadwal, dan detail kontrak dalam satu tempat.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-600">${active.length} booking aktif</span>
+              <span class="px-3 py-2 rounded-xl bg-slate-100 text-xs font-semibold text-slate-500">${inactive.length} batal</span>
+            </div>
+          </section>
 
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0"><i data-lucide="link" class="w-5 h-5"></i></div>
-              <div>
-                <div class="text-sm font-bold text-brand">Link Khusus Klien (Isi Data Sendiri)</div>
-                <div class="text-xs text-slate-500">Salin link untuk ditempel di WhatsApp. Klien bisa pilih paket (isi paket otomatis tampil), lalu konfirmasi lewat WhatsApp admin.</div>
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0"><i data-lucide="link-2" class="w-5 h-5" aria-hidden="true"></i></span>
+                <div class="min-w-0">
+                  <h2 class="text-sm font-bold text-slate-900">Form Booking untuk Klien</h2>
+                  <p class="text-xs text-slate-500 leading-relaxed mt-1 max-w-2xl">Bagikan tautan ini agar klien dapat mengisi data acara dan memilih paket sendiri. Data yang dikirim tetap masuk ke alur booking yang sudah tersedia.</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full lg:w-auto shrink-0">
+                <button onclick="openPublicView('form-klien')" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50">Pratinjau Form</button>
+                <button onclick="copyText('${esc(clientLink)}', 'Link Khusus Klien')" class="btn-brand px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2"><i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i> Salin Link</button>
+                <a href="https://wa.me/?text=${encodeURIComponent(`Halo! Silakan isi data booking pernikahan Anda untuk ${ws().settings.studioName} melalui link berikut:\n${clientLink}`)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold text-center">Kirim via WhatsApp</a>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0 flex-wrap">
-              <button onclick="openPublicView('form-klien')" class="px-3.5 py-2 rounded-xl border border-brand text-brand text-xs font-semibold hover:bg-brand-soft">Buka Form Klien</button>
-              <button onclick="copyText('${esc(clientLink)}', 'Link Khusus Klien')" class="btn-brand px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Link</button>
-              <a href="https://wa.me/?text=${encodeURIComponent(`Halo! Silakan isi data booking pernikahan Anda untuk ${ws().settings.studioName} melalui link berikut:\n${clientLink}`)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Kirim ke WA</a>
-            </div>
-          </div>
+          </section>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-              <h2 class="text-base font-bold text-brand">Input Booking & Data Klien</h2>
-              <p class="text-xs text-slate-500 mb-4">Lengkapi data pengantin, jam standby, paket, dan jadwal dalam satu form.</p>
-              ${renderBookingFormFields(false)}
-            </div>
-
-            <div class="lg:col-span-6 space-y-4">
-              ${active.map(b => `
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-hover hover:border-brand transition">
-                  <div class="flex items-start justify-between gap-3">
-                    <div>
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-soft text-brand">${esc(b.code)}</span>
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${b.paymentStatus==='Lunas' ? 'bg-emerald-100 text-emerald-700' : 'hero-brand text-white'}">${esc(b.paymentStatus)}</span>
-                      </div>
-                      <h3 class="text-lg font-bold text-slate-900 mt-2">${esc(b.coupleName)}</h3>
-                      <div class="text-xs text-slate-500">${formatDateID(b.eventDate)} • Standby ${esc(getBookingStandbyTime(b))} • ${esc(b.venue)}</div>
-                      <div class="text-xs text-slate-500">${esc(b.phone)} ${b.clientEmail ? '• ' + esc(b.clientEmail) : ''}</div>
-                    </div>
-                    <div class="text-right shrink-0">
-                      <div class="text-base font-extrabold text-brand">${formatIDR(b.totalContract)}</div>
-                      <div class="flex gap-2 mt-3 justify-end">
-                        <button onclick="navigate('booking-detail', {bookingId:'${b.id}'})" class="btn-brand px-3 py-1.5 rounded-lg text-xs font-semibold">Detail &rarr;</button>
-                        <a href="https://wa.me/62${esc(b.phone.replace(/^0/,''))}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">WhatsApp</a>
-                      </div>
-                    </div>
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5 items-start">
+            <section class="xl:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-4 sm:px-5 py-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-xl bg-brand-soft text-brand flex items-center justify-center"><i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i></span>
+                  <div>
+                    <h2 class="text-sm font-bold text-slate-900">Input Booking Baru</h2>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Isi informasi klien dan acara.</p>
                   </div>
                 </div>
-              `).join('')}
-
-              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-                <h4 class="text-sm font-bold text-slate-800">Klien Tidak Aktif — Batal (${inactive.length})</h4>
-                ${inactive.length ? inactive.map(b => `<div class="mt-2 text-xs flex justify-between items-center"><span>${esc(b.code)} — ${esc(b.coupleName)}</span><div class="flex gap-2"><button onclick="navigate('booking-detail',{bookingId:'${b.id}'})" class="text-brand font-semibold">Detail</button><button onclick="deleteBookingPermanent('${b.id}')" class="text-rose-600 font-semibold">Hapus</button></div></div>`).join('') : '<p class="text-xs text-slate-400 mt-1">Belum ada klien batal.</p>'}
               </div>
-            </div>
+              <div class="p-4 sm:p-5">${renderBookingFormFields(false)}</div>
+            </section>
+
+            <section class="xl:col-span-7 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">Daftar Klien Aktif</h2>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Pilih klien untuk melihat detail booking.</p>
+                </div>
+                <span class="text-xs font-semibold text-brand">${active.length} klien</span>
+              </div>
+              ${active.map(b => `
+                <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 hover:border-slate-300 transition min-w-0">
+                  <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center font-bold text-sm shrink-0">${esc((b.coupleName || 'BK').split(/[ &]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase())}</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">${esc(b.coupleName)}</h3>
+                        <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">${esc(b.code)}</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11px] text-slate-500">
+                        <span class="inline-flex items-center gap-1"><i data-lucide="calendar-days" class="w-3 h-3" aria-hidden="true"></i>${formatShortDateID(b.eventDate)}</span>
+                        <span class="inline-flex items-center gap-1"><i data-lucide="clock-3" class="w-3 h-3" aria-hidden="true"></i>${esc(getBookingStandbyTime(b))}</span>
+                        <span class="inline-flex items-center gap-1 min-w-0"><i data-lucide="map-pin" class="w-3 h-3 shrink-0" aria-hidden="true"></i><span class="truncate">${esc(b.venue)}</span></span>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 ${b.paymentStatus==='Lunas' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${esc(b.paymentStatus)}</span>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-[10px] text-slate-400">Nilai kontrak</div>
+                      <div class="text-sm font-bold text-slate-900 mt-0.5">${formatIDR(b.totalContract)}</div>
+                      <div class="text-[10px] text-slate-500 mt-0.5 truncate">${esc(b.phone)} ${b.clientEmail ? '· '+esc(b.clientEmail) : ''}</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 sm:flex">
+                      <button onclick="navigate('booking-detail', {bookingId:'${b.id}'})" class="px-3.5 py-2.5 rounded-xl bg-brand-soft text-brand text-xs font-semibold">Lihat Detail</button>
+                      <a href="https://wa.me/62${esc(b.phone.replace(/^0/,''))}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold text-center">WhatsApp</a>
+                    </div>
+                  </div>
+                </article>
+              `).join('') || '<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center"><div class="w-10 h-10 mx-auto rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div><p class="text-sm font-semibold text-slate-700 mt-3">Belum ada booking aktif</p><p class="text-xs text-slate-500 mt-1">Booking baru akan muncul di daftar ini.</p></div>'}
+              <details class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <summary class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between gap-3 text-xs font-semibold text-slate-700">
+                  <span class="flex items-center gap-2"><i data-lucide="archive" class="w-4 h-4 text-slate-400" aria-hidden="true"></i> Booking dibatalkan</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">${inactive.length}</span>
+                </summary>
+                <div class="border-t border-slate-100 p-3 space-y-2">
+                  ${inactive.map(b => `<div class="flex items-center justify-between gap-3 p-2 rounded-lg bg-slate-50 text-xs"><div class="min-w-0"><div class="font-semibold text-slate-700 truncate">${esc(b.coupleName)}</div><div class="text-[10px] text-slate-500">${esc(b.code)}</div></div><div class="flex gap-3 shrink-0"><button onclick="navigate('booking-detail',{bookingId:'${b.id}'})" class="text-brand font-semibold">Detail</button><button onclick="deleteBookingPermanent('${b.id}')" class="text-rose-600 font-semibold">Hapus</button></div></div>`).join('') || '<p class="text-xs text-slate-400 p-2">Belum ada klien batal.</p>'}
+                </div>
+              </details>
+            </section>
           </div>
         </div>
       `;
@@ -2656,51 +2845,72 @@
       if (!bk) return '<p class="text-sm text-slate-500">Booking tidak ditemukan.</p>';
       const paid = getBookingPaid(bk.id);
       const delivs = getBookingPackageDeliverables(bk);
+      const remaining = Math.max(0, Number(bk.totalContract || 0) - Number(paid || 0));
       return `
-        <div class="space-y-6 page-enter">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 flex-wrap">
-              <button onclick="navigate('booking')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold">&larr; Kembali</button>
-              <h1 class="text-2xl font-bold text-brand">Wedding ${esc(bk.coupleName)}</h1>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-soft text-brand">${esc(bk.code)}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold hero-brand text-white">${esc(bk.status)}</span>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="openEditBookingModal('${bk.id}')" class="px-3.5 py-2 rounded-xl bg-white border border-brand text-brand text-xs font-semibold">Edit Data</button>
-              <button onclick="cycleBookingStatus('${bk.id}')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold">Ubah Status</button>
-              <button onclick="openGoogleCalendarModal('${bk.id}')" class="btn-brand px-3.5 py-2 rounded-xl text-xs font-semibold">Sinkron Google Calendar</button>
-              ${bk.status!=='Batal' ? `<button onclick="cancelBooking('${bk.id}')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold">Batalkan</button>` : `<button onclick="deleteBookingPermanent('${bk.id}')" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Hapus Permanen</button>`}
-            </div>
+        <div class="space-y-5 sm:space-y-6 page-enter">
+          <div class="flex items-center justify-between gap-3">
+            <button onclick="navigate('booking')" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-brand"><i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i> Kembali ke Booking</button>
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-brand-soft text-brand">${esc(bk.code)}</span>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2.5 text-xs">
-              <h3 class="text-sm font-bold text-brand">Ringkasan Paket & Kontrak</h3>
-              <div>Pasangan: <strong>${esc(bk.coupleName)}</strong></div>
-              <div>WhatsApp: ${esc(bk.phone)} ${bk.clientEmail ? `• Email: ${esc(bk.clientEmail)}` : ''}</div>
-              <div>Paket: <strong>${esc(bk.packageName)}</strong> (${esc(bk.paymentScheme)})</div>
-              ${delivs.length ? `
-                <div class="p-3 rounded-xl bg-brand-soft border border-brand/15 space-y-1">
-                  <div class="font-bold text-brand">Isi Paket (Deliverables):</div>
-                  <ul class="list-disc pl-4 text-slate-700 space-y-0.5">${delivs.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+              <div class="flex items-start gap-3 min-w-0">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-soft text-brand flex items-center justify-center shrink-0"><i data-lucide="heart-handshake" class="w-6 h-6" aria-hidden="true"></i></div>
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold tracking-widest text-slate-400 uppercase">Booking detail</div>
+                  <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mt-1">Wedding ${esc(bk.coupleName)}</h1>
+                  <div class="flex flex-wrap items-center gap-2 mt-2">
+                    <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-brand-soft text-brand">${esc(bk.status)}</span>
+                    <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${bk.paymentStatus==='Lunas' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${esc(bk.paymentStatus)}</span>
+                  </div>
                 </div>
-              ` : ''}
-              <div class="pt-2 border-t border-slate-100 flex justify-between font-bold text-sm text-brand"><span>Total Kontrak</span><span>${formatIDR(bk.totalContract)}</span></div>
-              <div class="flex justify-between"><span>Terbayar</span><span>${formatIDR(paid)}</span></div>
-              ${bk.paymentLink ? `<div class="pt-2"><a href="${esc(bk.paymentLink)}" target="_blank" rel="noopener noreferrer" class="text-brand font-semibold hover:underline">Buka Link Pembayaran &rarr;</a></div>` : ''}
-              ${bk.paymentProofImage ? `
-                <div class="pt-2 space-y-1">
-                  <div class="font-semibold text-slate-700">Bukti Transfer Terlampir:</div>
-                  <img src="${bk.paymentProofImage}" alt="Bukti Transfer" onclick="openModal('Bukti Transfer — ${esc(bk.coupleName)}', '<img src=\\'${bk.paymentProofImage}\\' class=\\'w-full rounded-xl object-contain\\' />')" class="h-28 w-auto rounded-xl border border-slate-200 cursor-pointer hover:opacity-90" />
+              </div>
+              <div class="grid grid-cols-2 sm:flex gap-2">
+                <button onclick="openEditBookingModal('${bk.id}')" class="px-3 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Edit Data</button>
+                <button onclick="cycleBookingStatus('${bk.id}')" class="px-3 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold">Ubah Status</button>
+                <button onclick="openGoogleCalendarModal('${bk.id}')" class="btn-brand px-3 py-2.5 rounded-xl text-xs font-semibold">Google Calendar</button>
+                ${bk.status!=='Batal' ? `<button onclick="cancelBooking('${bk.id}')" class="px-3 py-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold">Batalkan Booking</button>` : `<button onclick="deleteBookingPermanent('${bk.id}')" class="px-3 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold">Hapus Permanen</button>`}
+              </div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+                <div class="flex items-center gap-2.5 mb-4"><span class="w-9 h-9 rounded-xl bg-brand-soft text-brand flex items-center justify-center"><i data-lucide="clipboard-list" class="w-4 h-4" aria-hidden="true"></i></span><div><h2 class="text-sm font-bold text-slate-900">Ringkasan Paket & Kontrak</h2><p class="text-[11px] text-slate-500">Informasi layanan dan nilai kerja sama.</p></div></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div class="p-3 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-400">Nama pasangan</div><div class="font-semibold text-slate-800 mt-1">${esc(bk.coupleName)}</div></div>
+                  <div class="p-3 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-400">Paket layanan</div><div class="font-semibold text-slate-800 mt-1">${esc(bk.packageName)}</div><div class="text-[10px] text-slate-500 mt-1">${esc(bk.paymentScheme)}</div></div>
+                  <div class="p-3 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-400">WhatsApp</div><div class="font-semibold text-slate-800 mt-1">${esc(bk.phone)}</div></div>
+                  <div class="p-3 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-400">Email klien</div><div class="font-semibold text-slate-800 mt-1 break-all">${esc(bk.clientEmail || '-')}</div></div>
                 </div>
-              ` : ''}
+                ${delivs.length ? `<div class="mt-4 p-4 rounded-xl bg-brand-soft/70 border border-blue-100 space-y-2"><div class="text-xs font-bold text-brand">Isi paket / deliverables</div><ul class="list-disc pl-4 text-xs text-slate-700 space-y-1">${delivs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+                <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center gap-3"><span class="text-xs font-semibold text-slate-600">Total kontrak</span><span class="text-lg font-bold text-slate-900">${formatIDR(bk.totalContract)}</span></div>
+                <div class="flex justify-between items-center gap-3 mt-2 text-xs"><span class="text-slate-500">Sudah dibayarkan</span><span class="font-semibold text-emerald-700">${formatIDR(paid)}</span></div>
+                <div class="flex justify-between items-center gap-3 mt-2 text-xs"><span class="text-slate-500">Sisa pembayaran</span><span class="font-semibold text-amber-700">${formatIDR(remaining)}</span></div>
+                ${bk.paymentLink ? `<a href="${esc(bk.paymentLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex mt-4 text-xs font-semibold text-brand hover:underline">Buka Link Pembayaran <span aria-hidden="true">→</span></a>` : ''}
+                ${bk.paymentProofImage ? `<div class="mt-4 pt-3 border-t border-slate-100"><div class="text-xs font-semibold text-slate-700 mb-2">Bukti transfer terlampir</div><img src="${bk.paymentProofImage}" alt="Bukti transfer ${esc(bk.coupleName)}" onclick="openModal('Bukti Transfer — ${esc(bk.coupleName)}', '<img src=\\'${bk.paymentProofImage}\\' class=\\'w-full rounded-xl object-contain\\' />')" class="max-h-40 max-w-full rounded-xl border border-slate-200 cursor-pointer hover:opacity-90 object-contain" /></div>` : ''}
+              </div>
             </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-              <h3 class="text-sm font-bold text-brand">Sesi Hari Pernikahan</h3>
-              <div class="text-xs text-slate-600">${formatDateID(bk.eventDate)} • Standby ${esc(getBookingStandbyTime(bk))} WIB • ${esc(bk.venue)}</div>
-              ${bk.mapsUrl ? `<a href="${esc(bk.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline">Buka Lokasi di Google Maps &rarr;</a>` : ''}
-              <button onclick="openClientPortalModal('${bk.id}')" class="w-full btn-brand py-2.5 rounded-xl text-xs font-semibold">Buka / Bagikan Portal Privat Klien</button>
-            </div>
-          </div>
+
+            <aside class="lg:col-span-5 space-y-4">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+                <div class="flex items-center gap-2.5 mb-4"><span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"><i data-lucide="calendar-days" class="w-4 h-4" aria-hidden="true"></i></span><div><h2 class="text-sm font-bold text-slate-900">Sesi Hari Pernikahan</h2><p class="text-[11px] text-slate-500">Jadwal dan lokasi liputan.</p></div></div>
+                <div class="space-y-3 text-xs">
+                  <div class="flex gap-3"><i data-lucide="calendar" class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i><div><div class="text-[10px] text-slate-400">Tanggal acara</div><div class="font-semibold text-slate-800 mt-0.5">${formatDateID(bk.eventDate)}</div></div></div>
+                  <div class="flex gap-3"><i data-lucide="clock" class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i><div><div class="text-[10px] text-slate-400">Jam standby</div><div class="font-semibold text-slate-800 mt-0.5">${esc(getBookingStandbyTime(bk))} WIB</div></div></div>
+                  <div class="flex gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i><div class="min-w-0"><div class="text-[10px] text-slate-400">Lokasi / venue</div><div class="font-semibold text-slate-800 mt-0.5">${esc(bk.venue)}</div></div></div>
+                  ${bk.mapsUrl ? `<a href="${esc(bk.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"><i data-lucide="map" class="w-3.5 h-3.5" aria-hidden="true"></i> Buka Google Maps</a>` : ''}
+                </div>
+                <button onclick="openGoogleCalendarModal('${bk.id}')" class="w-full mt-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700">Kelola Sinkronisasi Kalender</button>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+                <div class="flex items-center gap-2.5 mb-3"><span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center"><i data-lucide="lock-keyhole" class="w-4 h-4" aria-hidden="true"></i></span><div><h2 class="text-sm font-bold text-slate-900">Portal Privat Klien</h2><p class="text-[11px] text-slate-500">Bagikan progres dan hasil kepada klien.</p></div></div>
+                <button onclick="openClientPortalModal('${bk.id}')" class="w-full btn-brand py-3 rounded-xl text-xs font-semibold">Buka / Bagikan Portal Klien</button>
+              </div>
+            </aside>
+          </section>
         </div>
       `;
     }
@@ -4130,6 +4340,33 @@
     // MAIN RENDER
     // =========================================================================
 
+
+    function renderMobileNav() {
+      const menu = appState.activeMenu;
+      const isHome = menu === 'dashboard';
+      const isBooking = menu === 'booking' || menu === 'booking-detail';
+      const isSchedule = menu === 'jadwal';
+      const isFinance = menu === 'invoice' || menu === 'invoice-detail' || menu === 'pengeluaran';
+      const isMore = !isHome && !isBooking && !isSchedule && !isFinance;
+      const items = [
+        { label: 'Home', icon: 'house', active: isHome, action: "navigate('dashboard')" },
+        { label: 'Booking', icon: 'calendar-check', active: isBooking, action: "navigate('booking')" },
+        { label: 'Schedule', icon: 'calendar-days', active: isSchedule, action: "navigate('jadwal')" },
+        { label: 'Finance', icon: 'wallet', active: isFinance, action: "navigate('invoice')" },
+        { label: 'More', icon: 'grid-2x2', active: isMore, action: "appState.mobileSidebarOpen=true; render();" }
+      ];
+      return `
+        <nav class="mobile-bottom-nav no-print" aria-label="Navigasi utama">
+          ${items.map(item => `
+            <button type="button" class="mobile-nav-item ${item.active ? 'is-active' : ''}" onclick="${item.action}" aria-label="${item.label}" ${item.active ? 'aria-current="page"' : ''}>
+              <i data-lucide="${item.icon}" aria-hidden="true"></i>
+              <span>${item.label}</span>
+            </button>
+          `).join('')}
+        </nav>
+      `;
+    }
+
     function renderMainContent() {
       switch (appState.activeMenu) {
         case 'dashboard': return renderDashboard();
@@ -4193,15 +4430,16 @@
           <aside class="hidden lg:block shrink-0 sticky top-0 h-screen no-print">${renderSidebarContent()}</aside>
           ${appState.mobileSidebarOpen ? `
             <div class="fixed inset-0 z-50 lg:hidden flex no-print">
-              <div class="relative z-10">${renderSidebarContent()}</div>
+              <div class="relative z-10 h-full">${renderSidebarContent()}</div>
               <div class="flex-1 bg-slate-900/40 backdrop-blur-sm" onclick="appState.mobileSidebarOpen=false; render();"></div>
             </div>
           ` : ''}
           <div class="flex-1 flex flex-col min-w-0">
             ${renderTopbar()}
-            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+            <main class="workspace-main flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
               ${renderMainContent()}
             </main>
+            ${renderMobileNav()}
           </div>
         </div>
       `;
