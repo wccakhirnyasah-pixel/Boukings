@@ -102,6 +102,108 @@
       body { background: #FFFFFF !important; }
       .print-only-area { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
     }
+
+    /* Boukings Contemporary SaaS foundation */
+    :root {
+      --brand-primary: #112250;
+      --brand-gradient: #1E3A8A;
+      --brand-soft: #EEF2F8;
+      --app-background: #F6F5F1;
+      --surface: #FFFFFF;
+      --ink: #252B36;
+      --muted: #667085;
+      --line: #E7E9EE;
+      --nav-height: 68px;
+    }
+    body {
+      background-color: var(--app-background);
+      color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sidebar-item-active {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -12px rgba(17, 34, 80, .55);
+    }
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(17, 34, 80, .035) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(30, 58, 138, .025) 0%, transparent 40%);
+    }
+    .hero-brand {
+      background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-gradient) 100%);
+    }
+    .btn-brand {
+      background: var(--brand-primary);
+      border: 1px solid var(--brand-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px -7px rgba(17, 34, 80, .65);
+    }
+    .btn-brand:hover { background: #1B3268; filter: none; }
+    .text-brand { color: var(--brand-primary); }
+    .bg-brand-soft { background-color: color-mix(in srgb, var(--brand-primary) 7%, #FFFFFF); }
+    .border-brand { border-color: var(--brand-primary); }
+    .mobile-bottom-nav { display: none; }
+    .workspace-main { min-width: 0; }
+    button, input, select, textarea { touch-action: manipulation; }
+    input, select, textarea { scroll-margin-bottom: 7rem; }
+    :focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--brand-primary) 72%, #FFFFFF);
+      outline-offset: 2px;
+    }
+    @media (max-width: 1023px) {
+      body { padding-bottom: env(safe-area-inset-bottom); }
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: fixed;
+        z-index: 40;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        min-height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+        padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, .96);
+        border-top: 1px solid rgba(226, 229, 235, .95);
+        box-shadow: 0 -8px 24px rgba(25, 35, 55, .06);
+        backdrop-filter: blur(18px);
+      }
+      .mobile-nav-item {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 4px;
+        border-radius: 12px;
+        color: #8992A3;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+        padding: 7px 2px;
+      }
+      .mobile-nav-item svg { width: 19px; height: 19px; }
+      .mobile-nav-item.is-active {
+        color: var(--brand-primary);
+        background: color-mix(in srgb, var(--brand-primary) 7%, #FFFFFF);
+      }
+      .workspace-main { padding-bottom: calc(var(--nav-height) + 30px + env(safe-area-inset-bottom)) !important; }
+      .card-hover:hover { transform: none; }
+    }
+    @media (max-width: 639px) {
+      .workspace-main { padding-left: 14px !important; padding-right: 14px !important; }
+      .mobile-bottom-nav { padding-left: 5px; padding-right: 5px; }
+      .mobile-nav-item { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body class="ambient-bg min-h-screen antialiased">
@@ -165,8 +267,8 @@
           studioName: overrides.studioName || 'Boukings',
           tagline: 'Workspace vendor wedding',
           logoUrl: '',
-          primaryColor: '#171717',
-          gradientColor: '#52525B',
+          primaryColor: '#112250',
+          gradientColor: '#1E3A8A',
           timezone: 'WIB - Asia/Jakarta',
           invoicePrefix: 'INV',
           bookingPrefix: 'BOU',
@@ -194,7 +296,7 @@
         // Normalisasi struktur inti sebelum halaman pertama dibuat.
         if (!w || typeof w !== 'object') return;
         w.owner = { name: '', fullName: '', email: '', password: '', role: 'Pemilik Studio', phone: '', ...(w.owner || {}) };
-        w.settings = { studioName: 'Boukings', tagline: 'Workspace vendor wedding', logoUrl: DEFAULT_LOGO, primaryColor: '#171717', gradientColor: '#52525B', timezone: 'WIB - Asia/Jakarta', invoicePrefix: 'INV', bookingPrefix: 'BOU', whatsapp: '', ...(w.settings || {}) };
+        w.settings = { studioName: 'Boukings', tagline: 'Workspace vendor wedding', logoUrl: DEFAULT_LOGO, primaryColor: '#112250', gradientColor: '#1E3A8A', timezone: 'WIB - Asia/Jakarta', invoicePrefix: 'INV', bookingPrefix: 'BOU', whatsapp: '', ...(w.settings || {}) };
         ['packages','bookings','deliverables','invoices','expenses','ratings','portfolio','inquiries','team','teamAvailability','teamApplications','notifications'].forEach(k => {
           if (!Array.isArray(w[k])) w[k] = [];
         });
@@ -4130,6 +4232,33 @@
     // MAIN RENDER
     // =========================================================================
 
+
+    function renderMobileNav() {
+      const menu = appState.activeMenu;
+      const isHome = menu === 'dashboard';
+      const isBooking = menu === 'booking' || menu === 'booking-detail';
+      const isSchedule = menu === 'jadwal';
+      const isFinance = menu === 'invoice' || menu === 'invoice-detail' || menu === 'pengeluaran';
+      const isMore = !isHome && !isBooking && !isSchedule && !isFinance;
+      const items = [
+        { label: 'Home', icon: 'house', active: isHome, action: "navigate('dashboard')" },
+        { label: 'Booking', icon: 'calendar-check', active: isBooking, action: "navigate('booking')" },
+        { label: 'Schedule', icon: 'calendar-days', active: isSchedule, action: "navigate('jadwal')" },
+        { label: 'Finance', icon: 'wallet', active: isFinance, action: "navigate('invoice')" },
+        { label: 'More', icon: 'grid-2x2', active: isMore, action: "appState.mobileSidebarOpen=true; render();" }
+      ];
+      return `
+        <nav class="mobile-bottom-nav no-print" aria-label="Navigasi utama">
+          ${items.map(item => `
+            <button type="button" class="mobile-nav-item ${item.active ? 'is-active' : ''}" onclick="${item.action}" aria-label="${item.label}" ${item.active ? 'aria-current="page"' : ''}>
+              <i data-lucide="${item.icon}" aria-hidden="true"></i>
+              <span>${item.label}</span>
+            </button>
+          `).join('')}
+        </nav>
+      `;
+    }
+
     function renderMainContent() {
       switch (appState.activeMenu) {
         case 'dashboard': return renderDashboard();
@@ -4193,15 +4322,16 @@
           <aside class="hidden lg:block shrink-0 sticky top-0 h-screen no-print">${renderSidebarContent()}</aside>
           ${appState.mobileSidebarOpen ? `
             <div class="fixed inset-0 z-50 lg:hidden flex no-print">
-              <div class="relative z-10">${renderSidebarContent()}</div>
+              <div class="relative z-10 h-full">${renderSidebarContent()}</div>
               <div class="flex-1 bg-slate-900/40 backdrop-blur-sm" onclick="appState.mobileSidebarOpen=false; render();"></div>
             </div>
           ` : ''}
           <div class="flex-1 flex flex-col min-w-0">
             ${renderTopbar()}
-            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+            <main class="workspace-main flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
               ${renderMainContent()}
             </main>
+            ${renderMobileNav()}
           </div>
         </div>
       `;
